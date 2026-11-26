@@ -1,13 +1,31 @@
+/* Copyright 2020 swanmatch
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
 #include QMK_KEYBOARD_H
 #ifdef OLED_ENABLE
 #include <stdio.h>
 
-oled_rotation_t oled_init_user(oled_rotation_t rotation) {
-    return OLED_ROTATION_180;
+oled_rotation_t oled_init_kb(oled_rotation_t rotation) {
+    return oled_init_user(OLED_ROTATION_180);
 }
 
+#ifdef RGB_MATRIX_ENABLE
 extern rgb_config_t rgb_matrix_config;
 rgb_config_t rgb_matrix_config_bak;
+#endif
 
 void render_led_stat(void) {
 //   oled_write("  LEDMode: ", false);
@@ -21,6 +39,7 @@ void render_led_stat(void) {
 //   oled_write(led_modes[rgblight_config.mode-1], false);|||||
 //   oled_write("\n", false);
   static char led_buf[24] = "LED state ready.\n";
+#ifdef RGB_MATRIX_ENABLE
   if (rgb_matrix_config_bak.enable != rgb_matrix_config.enable ||
       rgb_matrix_config_bak.mode != rgb_matrix_config.mode ||
       rgb_matrix_config_bak.hsv.h != rgb_matrix_config.hsv.h ||
@@ -33,6 +52,7 @@ void render_led_stat(void) {
       rgb_matrix_config.hsv.v);
     rgb_matrix_config_bak = rgb_matrix_config;
   }
+#endif
   oled_write(led_buf, false);
 }
 
@@ -65,7 +85,10 @@ static void render_mod_stat(void) {
     oled_write(" ", false);
     oled_write("OS", (modifiers & MOD_MASK_GUI));
 }
-bool oled_task_user(void) {
+bool oled_task_kb(void) {
+    if (!oled_task_user()) {
+        return false;
+    }
     // LOGO
     // static const char PROGMEM qmk_logo[] = {
     //     0x80, 0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D, 0x8E, 0x8F, 0x90, 0x91, 0x92, 0x93, 0x94,
@@ -77,6 +100,6 @@ bool oled_task_user(void) {
     render_led_stat();
     render_layer_stat();
     render_mod_stat();
-    return true;
+    return false;
 }
 #endif

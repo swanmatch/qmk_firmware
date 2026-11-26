@@ -1,12 +1,9 @@
 # brokenheart48
 
-![brokenheart48](imgur.com image replace me!)
+A 48-key split keyboard with RGB underglow and audio.
 
-A short description of the keyboard/project
-
-Keyboard Maintainer: [swan_match](https://github.com/yourusername)  
-Hardware Supported: The PCBs, controllers supported  
-Hardware Availability: links to where you can find this hardware
+Keyboard Maintainer: [swan_match](https://github.com/swanmatch)  
+Hardware Supported: brokenheart48 PCB, Pro Micro  
 
 Make example for this keyboard (after setting up your build environment):
 

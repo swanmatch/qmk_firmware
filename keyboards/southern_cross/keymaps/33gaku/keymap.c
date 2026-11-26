@@ -14,8 +14,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 #include QMK_KEYBOARD_H
-#include "keymap_jp.h"       // qmk_firmware-master/quantum/keymap_extras/keymap_jp.h 日本語キーボード設定用
-#include <sendstring_jis.h>
+#include "keymap_japanese.h" // quantum/keymap_extras/keymap_japanese.h 日本語キーボード設定用
+#include "sendstring_japanese.h"
 
 // Defines names for use in layer keycodes and the keymap
 enum layer_names {
@@ -48,7 +48,7 @@ enum custom_keycodes {
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
-        RGB_RMOD,                KC_SSID,    KC_PASS,       RGB_MOD,
+        UG_PREV,                KC_SSID,    KC_PASS,       UG_NEXT,
         LT(_RAISE, KC_BSPC),     KC_URL,     KC_EMAIL,      LT(_LOWER, KC_DEL)
     ),
     [_RAISE] = LAYOUT(
@@ -56,12 +56,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______,                 KC_TWITTER, KC_FACEBOOK,   MO(_ADJUST)
     ),
     [_LOWER] = LAYOUT(
-        RGB_TOG,                 RGB_SAI,  RGB_HUI,         _______,
-        MO(_ADJUST),             RGB_SAD,  RGB_HUD,         _______
+        UG_TOGG,                 UG_SATU,  UG_HUEU,         _______,
+        MO(_ADJUST),             UG_SATD,  UG_HUED,         _______
     ),
     [_ADJUST] = LAYOUT(
-        _______,                 RGB_VAI,  RESET,           KC_BALUS,
-        _______,                 RGB_VAD,  EEPROM_RESET,    _______
+        _______,                 UG_VALU,  QK_BOOT,           KC_BALUS,
+        _______,                 UG_VALD,  EE_CLR,    _______
     )
 };
 

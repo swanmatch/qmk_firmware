@@ -26,12 +26,12 @@ enum layer_names {
 #define _N_M_COMM_DOT_SLSH   KC_N, KC_M, KC_COMM, KC_DOT, KC_SLSH
 
 #define _NO_NO_NO           KC_NO, KC_NO, KC_NO
-#define _ENG_NO_KANA        KC_LANG2, KC_NO, KC_LANG1
+#define _ENG_NO_KANA        KC_LNG2, KC_NO, KC_LNG1
 
 #define _F1_F2_F3_F4_F5     KC_F1, KC_F2, KC_F3, KC_F4, KC_F5
 #define _F6_F7_F8_F9_F10    KC_F6, KC_F7, KC_F8, KC_F9, KC_F10
-#define _PS_SL              KC_PAUS, KC_SLCK
-#define _SL_PS              KC_SLCK, KC_PAUS
+#define _PS_SL              KC_PAUS, KC_SCRL
+#define _SL_PS              KC_SCRL, KC_PAUS
 #define _HOME__UP__PU_INS   KC_HOME, _______, KC_UP, _______, KC_PGUP, KC_INS
 #define _INS_PU__UP__HOME   KC_INS, KC_PGUP, _______, KC_UP, _______, KC_HOME
 #define _END_LEFT_DOWN_RIGHT_PD_DEL  KC_END, KC_LEFT, KC_DOWN, KC_RIGHT, KC_PGDN, KC_DEL
@@ -59,8 +59,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_ADJUST] = LAYOUT(
       _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
       _______, _______, _______, _______, _______, _______, _______, _______,          _______, _______, _______, _______, _______, _______, _______, _______,
-              _______, _______, _______, MU_TOG,  CK_UP,   AU_TOG,  _______,            _______, RGB_SPI, RGB_MOD, RGB_VAI, RGB_SAI, RGB_HUI, _______,
-          _______,    _______, _______, MU_MOD,  CK_DOWN, _______, _______,   _______,   _______, RGB_SPD, RGB_RMOD,RGB_VAD, RGB_SAD, RGB_HUD, _______, _______,
+              _______, _______, _______, MU_TOGG,  CK_UP,   AU_TOGG,  _______,            _______, RM_SPDU, RM_NEXT, RM_VALU, RM_SATU, RM_HUEU, _______,
+          _______,    _______, _______, MU_NEXT,  CK_DOWN, _______, _______,   _______,   _______, RM_SPDD, RM_PREV,RM_VALD, RM_SATD, RM_HUED, _______, _______,
       _______, _______,                          _______, _______, _______,              _______, _______, _______,                   _______, _______, _______
     ),
 };

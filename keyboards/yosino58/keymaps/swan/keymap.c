@@ -1,20 +1,7 @@
+// Copyright 2019 swanmatch
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #include QMK_KEYBOARD_H
-#ifdef PROTOCOL_LUFA
-  #include "lufa.h"
-  #include "split_util.h"
-#endif
-#ifdef SSD1306OLED
-  #include "ssd1306.h"
-#endif
-
-extern keymap_config_t keymap_config;
-
-#ifdef RGBLIGHT_ENABLE
-//Following line allows macro to read current RGB settings
-extern rgblight_config_t rgblight_config;
-#endif
-
-extern uint8_t is_master;
 
 // Each layer gets a name for readability, which is then used in the keymap matrix below.
 // The underscores don't mean anything - you can have a layer called STUFF or any other name.
@@ -39,14 +26,14 @@ enum custom_keycodes {
 #define CUSL LT(1, KC_TAB)
 #define REVERSE(kc) \
 case kc: \
-  if (keyboard_report->mods & MOD_BIT(KC_LSFT)) { \
+  if (get_mods() & MOD_BIT(KC_LSFT)) { \
     if (record->event.pressed) { \
       unregister_code(KC_LSFT); \
       register_code(kc); \
       unregister_code(kc); \
       register_code(KC_LSFT); \
     } \
-/*  } else if (keyboard_report->mods & MOD_BIT(KC_RSFT)) { \
+/*  } else if (get_mods() & MOD_BIT(KC_RSFT)) { \
     if (record->event.pressed) { \
       unregister_code(KC_RSFT); \
       register_code(kc); \
@@ -80,10 +67,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  *                          `-----------------------------'         '------------------------------'
  */
  [_QWERTY] = LAYOUT( \
-  KC_GESC,  KC_1, KC_2, KC_3, KC_4, KC_5,                                                KC_6,   KC_7,    KC_8,    KC_9,   KC_0,    KC_BSLS, \
+  QK_GESC,  KC_1, KC_2, KC_3, KC_4, KC_5,                                                KC_6,   KC_7,    KC_8,    KC_9,   KC_0,    KC_BSLS, \
   KC_TAB,   KC_Q, KC_W, KC_E, KC_R, KC_T,                                                KC_Y,   KC_U,    KC_I,    KC_O,   KC_P,    KC_EQL,  \
   KC_LSFT,  KC_A, KC_S, KC_D, KC_F, KC_G,                                                KC_H,   KC_J,    KC_K,    KC_L,   KC_SCLN, KC_QUOT, \
-  KC_LCTRL, KC_Z, KC_X, KC_C, KC_V, KC_B,    KC_LBRC,        CALC, CUSL, KC_RBRC,        KC_N,   KC_M,    KC_COMM, KC_DOT, KC_SLSH, KC_MINS, \
+  KC_LCTL,  KC_Z, KC_X, KC_C, KC_V, KC_B,    KC_LBRC,        CALC, CUSL, KC_RBRC,        KC_N,   KC_M,    KC_COMM, KC_DOT, KC_SLSH, KC_MINS, \
                      LALT_T(KC_F5), KC_BSPC, LSFT_T(KC_SPC),             LCTL_T(KC_ENT), KC_DEL, GUI_T(KC_F12)\
   ),
 
@@ -102,7 +89,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  *                          `-----------------------------'         '------------------------------'
  */
  [_LOWER] = LAYOUT( \
-  RESET,   KC_F1,   KC_F2,      KC_F3,   KC_F4,      KC_F5,                                        KC_F6,   KC_F7,        KC_F8,   KC_F9,        KC_F10,  RESET,   \
+  QK_BOOT,   KC_F1,   KC_F2,      KC_F3,   KC_F4,      KC_F5,                                        KC_F6,   KC_F7,        KC_F8,   KC_F9,        KC_F10,  QK_BOOT,   \
   RGBRST,  KC_F1,   KC_F2,      KC_PGUP, KC_F4,      KC_F5,                                        KC_F6,   KC_F7,        KC_UP,   KC_F9,        KC_F10,  RGBRST,  \
   _______, KC_TILD, KC_HOME,    KC_PGDN, KC_END,     KC_LPRN,                                      KC_RPRN, KC_LEFT,      KC_DOWN, KC_RGHT,      KC_PIPE, KC_F11,  \
   _______, KC_GRV,  C(KC_LEFT), KC_F3,   C(KC_RGHT), KC_LPRN, KC_LPRN,   ADJUST, _______, KC_RPRN, KC_RPRN, LCA(KC_LEFT), KC_F8,   LCA(KC_RGHT), KC_BSLS, KC_PSCR, \
@@ -124,7 +111,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  *                          `-----------------------------'         '------------------------------'
  */
  [_RAISE] = LAYOUT( \
-  _______, _______, _______,  _______,  _______, _______,                                    _______, KC_NLCK, _______, _______, _______, _______, \
+  _______, _______, _______,  _______,  _______, _______,                                    _______, KC_NUM,   _______, _______, _______, _______, \
   _______, KC_1,    KC_2,     KC_3,     KC_4,    KC_5,                                       KC_6,    KC_7,    KC_8,    KC_9,    KC_PPLS, _______, \
   _______, KC_AT,   KC_HASH,  KC_DLR,   KC_PERC, KC_LBRC,                                    KC_RBRC, KC_4,    KC_5,    KC_6,    KC_TILD, _______, \
   _______, KC_CIRC, KC_AMPR,  KC_ASTR,  KC_EXLM, KC_LCBR, _______, _______, ADJUST, _______, KC_RCBR, KC_1,    KC_2,    KC_3,    KC_PEQL, _______, \
@@ -133,7 +120,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 /*   ADJUST
  * ,-----------------------------------------.                                  ,-----------------------------------------.
- * |RESET |      |      |      |      |      |                                  |      |      |      |      |      |      |
+ * |QK_BOOT |      |      |      |      |      |                                  |      |      |      |      |      |      |
  * |------+------+------+------+------+------|                                  |------+------+------+------+------+------|
  * |      |      |      |      |      |      |                                  |      | SPD- | VAL+ | SPD+ |      |      |
  * |------+------+------+------+------+------|                                  |------+------+------+------+------+------|
@@ -148,37 +135,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
  [_ADJUST] = LAYOUT( \
   _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                                     XXXXXXX, XXXXXXX,  XXXXXXX, XXXXXXX, XXXXXXX, _______, \
-  _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                                     RGB_SPI, RGB_MOD,  RGB_VAI, RGB_SAI, RGB_HUI, _______, \
-  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                                     RGB_SPD, RGB_RMOD, RGB_VAD, RGB_SAD, RGB_HUD, XXXXXXX, \
+  _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                                     UG_SPDU, UG_NEXT,  UG_VALU, UG_SATU, UG_HUEU, _______, \
+  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                                     UG_SPDD, UG_PREV, UG_VALD, UG_SATD, UG_HUED, XXXXXXX, \
   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, \
                                       XXXXXXX, XXXXXXX, XXXXXXX,                   XXXXXXX, XXXXXXX, XXXXXXX \
   )
 };
 
 
-int RGB_current_mode;
-
-void persistent_default_layer_set(uint16_t default_layer) {
-  eeconfig_update_default_layer(default_layer);
-  default_layer_set(default_layer);
-}
-
-void matrix_init_user(void) {
-    #ifdef RGBLIGHT_ENABLE
-      RGB_current_mode = rgblight_config.mode;
-    #endif
-    //SSD1306 OLED init, make sure to add #define SSD1306OLED in config.h
-    #ifdef SSD1306OLED
-      #ifdef SSD1306_128X64
-        iota_gfx_init(false);   // turns on the display
-      #else
-        iota_gfx_init(!has_usb());   // turns on the display
-      #endif
-    #endif
-}
-
-//SSD1306 OLED update loop, make sure to add #define SSD1306OLED in config.h
-#ifdef SSD1306OLED
+#ifdef OLED_ENABLE
 
 //assign the right code to your layers for OLED display
 #define L_QWERTY 0
@@ -189,13 +154,9 @@ void matrix_init_user(void) {
 // When add source files to SRC in rules.mk, you can use functions.
 const char *read_logo(void);
 
-void matrix_scan_user(void) {
-   iota_gfx_task();
-}
-
-void matrix_render_user(struct CharacterMatrix *matrix) {
-  if (is_master) {
-    static char indctr[2][20][5]=
+bool oled_task_user(void) {
+  if (is_keyboard_master()) {
+    static const char indctr[2][20][5]=
     {
       // white icon
       {
@@ -245,68 +206,33 @@ void matrix_render_user(struct CharacterMatrix *matrix) {
       }
     };
 
-    int rown = 0;
-    int rowc = 0;
-    int rowl = 0;
-    int rowr = 0;
-    int rowa = 0;
+    led_t led_state = host_keyboard_led_state();
+    int rown = led_state.num_lock ? 1 : 0;
+    int rowc = led_state.caps_lock ? 1 : 0;
+    int rowl = (layer_state == L_LOWER) ? 1 : 0;
+    int rowr = (layer_state == L_RAISE) ? 1 : 0;
+    int rowa = (layer_state == L_ADJUST) ? 1 : 0;
 
-    //Set Indicator icon
-    if (host_keyboard_leds() & (1<<USB_LED_NUM_LOCK)) { rown = 1; } else { rown = 0; }
-    if (host_keyboard_leds() & (1<<USB_LED_CAPS_LOCK)) { rowc = 1; } else { rowc = 0; }
-    if (layer_state == L_LOWER) { rowl = 1; }
-    if (layer_state == L_RAISE) { rowr = 1; }
-    if (layer_state == L_ADJUST) { rowa = 1; }
-
-    matrix_write(matrix, indctr[rowl]  [0]);
-    matrix_write(matrix, indctr[rowr]  [1]);
-    matrix_write(matrix, indctr[rowa]  [2]);
-    matrix_write(matrix, indctr[rowc]  [3]);
-    matrix_write(matrix, indctr[rown]  [4]);
-    matrix_write_char(matrix, 0x13);
-    matrix_write(matrix, indctr[rowl]  [5]);
-    matrix_write(matrix, indctr[rowr]  [6]);
-    matrix_write(matrix, indctr[rowa]  [7]);
-    matrix_write(matrix, indctr[rowc]  [8]);
-    matrix_write(matrix, indctr[rown]  [9]);
-    matrix_write_char(matrix, 0x13);
-    matrix_write(matrix, indctr[rowl]  [10]);
-    matrix_write(matrix, indctr[rowr]  [11]);
-    matrix_write(matrix, indctr[rowa]  [12]);
-    matrix_write(matrix, indctr[rowc]  [13]);
-    matrix_write(matrix, indctr[rown]  [14]);
-    matrix_write_char(matrix, 0x13);
-    matrix_write(matrix, indctr[rowl]  [15]);
-    matrix_write(matrix, indctr[rowr]  [16]);
-    matrix_write(matrix, indctr[rowa]  [17]);
-    matrix_write(matrix, indctr[rowc]  [18]);
-    matrix_write(matrix, indctr[rown]  [19]);
-
-  }else{
-    matrix_write(matrix, read_logo());
+    for (int i = 0; i < 20; i += 5) {
+      if (i > 0) oled_write_char(0x13, false);
+      oled_write(indctr[rowl][i + 0], false);
+      oled_write(indctr[rowr][i + 1], false);
+      oled_write(indctr[rowa][i + 2], false);
+      oled_write(indctr[rowc][i + 3], false);
+      oled_write(indctr[rown][i + 4], false);
+    }
+  } else {
+    oled_write(read_logo(), false);
   }
+  return false;
 }
-
-void matrix_update(struct CharacterMatrix *dest, const struct CharacterMatrix *source) {
-  if (memcmp(dest->display, source->display, sizeof(dest->display))) {
-    memcpy(dest->display, source->display, sizeof(dest->display));
-    dest->dirty = true;
-  }
-}
-
-void iota_gfx_task_user(void) {
-  struct CharacterMatrix matrix;
-  matrix_clear(&matrix);
-  matrix_render_user(&matrix);
-  matrix_update(&display, &matrix);  
-}
-#endif//SSD1306OLED
+#endif // OLED_ENABLE
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   switch (keycode) {
     case QWERTY:
       if (record->event.pressed) {
-        persistent_default_layer_set(1UL<<_QWERTY);
+        set_single_persistent_default_layer(_QWERTY);
       }
       return false;
       break;
@@ -334,22 +260,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         }
         return false;
         break;
-    case RGB_MOD:
-      #ifdef RGBLIGHT_ENABLE
-        if (record->event.pressed) {
-          rgblight_mode(RGB_current_mode);
-          rgblight_step();
-          RGB_current_mode = rgblight_config.mode;
-        }
-      #endif
-      return false;
-      break;
     case RGBRST:
       #ifdef RGBLIGHT_ENABLE
         if (record->event.pressed) {
           eeconfig_update_rgblight_default();
           rgblight_enable();
-          RGB_current_mode = rgblight_config.mode;
         }
       #endif
       break;

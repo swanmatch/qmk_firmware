@@ -15,6 +15,10 @@
  */
 #pragma once
 
+#include <stdint.h>
+#include <stdbool.h>
+#include "report.h"
+
 typedef struct {
     uint8_t  status;
     uint8_t  gesture;

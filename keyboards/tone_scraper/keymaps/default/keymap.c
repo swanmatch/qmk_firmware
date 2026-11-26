@@ -31,14 +31,14 @@ enum layer_names {
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     /* Base */
-    [_BASE] = {
-        { KC_TAB, KC_BTN3, KC_MUTE },
-        { LT(_ADJUST, KC_MPRV), KC_MPLY, KC_MNXT, KC_BTN2 }
-    },
-    [_ADJUST] = {
-        { _______, _______, AU_TOGG },
-        { _______, RGB_MOD, RGB_RMOD, RGB_TOG }
-    }
+    [_BASE] = LAYOUT(
+              KC_TAB,  MS_BTN3, KC_MUTE,
+        LT(_ADJUST, KC_MPRV), KC_MPLY, KC_MNXT, MS_BTN2
+    ),
+    [_ADJUST] = LAYOUT(
+              _______, _______, AU_TOGG,
+        _______, UG_NEXT, UG_PREV, UG_TOGG
+    )
 };
 
 bool encoder_update_user(uint8_t index, bool clockwise) {
@@ -56,9 +56,9 @@ bool encoder_update_user(uint8_t index, bool clockwise) {
                 break;
             case 1: /* center encoder */
                 if (clockwise) {
-                    tap_code(KC_MS_WH_UP);
+                    tap_code(MS_WHLU);
                 } else {
-                    tap_code(KC_MS_WH_DOWN);
+                    tap_code(MS_WHLD);
                 }
                 break;
             case 2: /* right encoder */
@@ -100,23 +100,18 @@ bool encoder_update_user(uint8_t index, bool clockwise) {
 }
 
 
-void matrix_scan_user() {
-
-    // Change cursor movement to scroll movement if layer is 1
+report_mouse_t pointing_device_task_user(report_mouse_t mouse_rep) {
     if (layer_state_is(1)) {
-        report_mouse_t mouse_rep = pointing_device_get_report();
         if (mouse_rep.x != 0) {
             mouse_rep.h = mouse_rep.x > 0 ? 1 : -1;
             mouse_rep.x = 0;
         }
-
         if (mouse_rep.y != 0) {
             mouse_rep.v = mouse_rep.y > 0 ? 1 : -1;
             mouse_rep.y = 0;
         }
-
-        pointing_device_set_report(mouse_rep);
     }
+    return mouse_rep;
 }
 /*
 

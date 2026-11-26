@@ -14,45 +14,44 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "tone_scraper.h"
-
-
+#include "quantum.h"
 #include "i2c_master.h"
 #include "pointing_device.h"
 #include "debug.h"
-
 #include "mtch6102.h"
 
-void keyboard_post_init_kb() {
+void keyboard_post_init_kb(void) {
     debug_enable = true;
     debug_mouse  = true;
     debug_matrix = true;
-
-    wait_ms(100);
-
-    i2c_init();
-    init_mtch6102();
     keyboard_post_init_user();
 }
 
-void matrix_scan_kb() {
+/* MTCH6102 touch pad as a custom pointing device driver */
+bool pointing_device_driver_init(void) {
+    wait_ms(100);
+    i2c_init();
+    init_mtch6102();
+    // The original firmware ignored the init result and kept polling the pad,
+    // so always report success to keep pointing_device_task() running.
+    return true;
+}
+
+report_mouse_t pointing_device_driver_get_report(report_mouse_t mouse_report) {
     static int      cnt = 0;
     static uint16_t last_read_time;
     mtch6102_data_t mtch6102_data;
-    report_mouse_t  mouse_rep = {0};
-    bool            is_valid  = false;
+    bool            is_valid = false;
 
-    // read mtch6102 data every 15ms
     if (timer_elapsed(last_read_time) > 15) {
         last_read_time = timer_read();
         is_valid       = read_mtch6102(&mtch6102_data);
     }
 
     if (is_valid) {
-        bool send_flag = process_mtch6102(&mtch6102_data, &mouse_rep);
-
-        if (send_flag) {
-            pointing_device_set_report(mouse_rep);
+        report_mouse_t mouse_rep = {0};
+        if (process_mtch6102(&mtch6102_data, &mouse_rep)) {
+            mouse_report = mouse_rep;
         }
 
         if (++cnt % 10 == 0) {
@@ -62,37 +61,5 @@ void matrix_scan_kb() {
         }
     }
 
-    matrix_scan_user();
+    return mouse_report;
 }
-// Optional override functions below.
-// You can leave any or all of these undefined.
-// These are only required if you want to perform custom actions.
-
-/*
-void matrix_init_kb(void) {
-    // put your keyboard start-up code here
-    // runs once when the firmware starts up
-
-    matrix_init_user();
-}
-
-void matrix_scan_kb(void) {
-    // put your looping keyboard code here
-    // runs every cycle (a lot)
-
-    matrix_scan_user();
-}
-
-bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
-    // put your per-action keyboard code here
-    // runs for every action, just before processing by the firmware
-
-    return process_record_user(keycode, record);
-}
-
-bool led_update_kb(led_t led_state) {
-    // put your keyboard LED indicator (ex: Caps Lock LED) toggling code here
-
-    return led_update_user(led_state);
-}
-*/

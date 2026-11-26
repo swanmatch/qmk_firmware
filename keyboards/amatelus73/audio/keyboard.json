@@ -1,0 +1,8 @@
+{
+    "features": {
+        "audio": true
+    },
+    "audio": {
+        "pins": ["B5"]
+    }
+}
