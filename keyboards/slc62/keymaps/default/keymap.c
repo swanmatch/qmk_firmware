@@ -56,14 +56,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         { KC_6,     KC_7,     KC_8,     KC_9    }
     },
     [_ADJUST] = {
-        { KC_NO,    KC_NO,    AU_TOG,   _______  },
+        { KC_NO,    KC_NO,    AU_TOGG,   _______  },
         { KC_NO,    KC_NO,    RGB_MOD,  RGB_RMOD },
         { RGB_MOD,  RGB_HUI,  RGB_SAI,  RGB_VAI  },
         { RGB_RMOD, RGB_HUD,  RGB_SAD,  RGB_VAD  }
     }
 };
 
-void encoder_update_user(uint8_t index, bool clockwise) {
+bool encoder_update_user(uint8_t index, bool clockwise) {
   if (index == 0) {
     // LeftEncoder
     if (layer_state == (1<<_ADJUST)) {
@@ -87,6 +87,7 @@ void encoder_update_user(uint8_t index, bool clockwise) {
         tap_code(KC_VOLD);
       }
   }
+  return false;
 }
 
 void set_state_to_led(uint8_t at) {
@@ -96,14 +97,14 @@ void set_state_to_led(uint8_t at) {
                 rgblight_get_hue(),
                 rgblight_get_sat(),
                 rgblight_get_val(),
-                (LED_TYPE *)&led[i]
+                (rgb_led_t *)&led[i]
             );
         } else {
             sethsv(
                 0,
                 0,
                 0,
-                (LED_TYPE *)&led[i]
+                (rgb_led_t *)&led[i]
             );
         }
     }
