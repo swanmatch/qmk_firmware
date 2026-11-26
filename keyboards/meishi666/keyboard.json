@@ -1,0 +1,62 @@
+{
+    "manufacturer": "SwanMatch",
+    "keyboard_name": "Meishi666",
+    "maintainer": "swanmatch",
+    "audio": {
+        "pins": ["B6"]
+    },
+    "bootloader": "caterina",
+    "build": {
+        "lto": true
+    },
+    "diode_direction": "COL2ROW",
+    "features": {
+        "audio": true,
+        "bootmagic": false,
+        "extrakey": false,
+        "mousekey": true,
+        "nkro": false,
+        "oled": true,
+        "rgblight": true
+    },
+    "matrix_pins": {
+        "cols": ["F4", "F5", "F6"],
+        "rows": ["D4", "C6", "D7"]
+    },
+    "processor": "atmega32u4",
+    "rgblight": {
+        "animations": {
+            "breathing": true,
+            "rainbow_mood": true,
+            "rainbow_swirl": true,
+            "snake": true,
+            "static_gradient": true
+        },
+        "brightness_steps": 8,
+        "led_count": 7,
+        "saturation_steps": 8,
+        "sleep": true
+    },
+    "url": "https://github.com/swanmatch/meishi666",
+    "usb": {
+        "device_version": "0.0.1",
+        "pid": "0x27DB",
+        "vid": "0x16C0"
+    },
+    "ws2812": {
+        "pin": "D3"
+    },
+    "layouts": {
+        "LAYOUT": {
+            "layout": [
+                {"matrix": [0, 0], "x": 0, "y": 0},
+                {"matrix": [0, 1], "x": 1, "y": 0},
+                {"matrix": [0, 2], "x": 2, "y": 0},
+                {"matrix": [1, 1], "x": 1, "y": 1},
+                {"matrix": [2, 0], "x": 0, "y": 2},
+                {"matrix": [2, 1], "x": 1, "y": 2},
+                {"matrix": [2, 2], "x": 2, "y": 2}
+            ]
+        }
+    }
+}

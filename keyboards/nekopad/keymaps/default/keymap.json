@@ -8,8 +8,8 @@
             "KC_P","LT(1, KC_A)","KC_D"
         ],
         [
-            "RGB_HUD","RGB_HUI","RGB_SAD","RGB_SAI",
-            "RGB_RMOD","KC_TRNS","RGB_MOD"
+            "UG_HUED","UG_HUEU","UG_SATD","UG_SATU",
+            "UG_PREV","KC_TRNS","UG_NEXT"
         ]
     ]
 }

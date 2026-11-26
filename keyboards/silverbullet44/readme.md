@@ -11,7 +11,11 @@ Upgradable from sandwich mount to top mount by using optional parts.
 
 Make example for this keyboard (after setting up your build environment):
 
-    make silverbullet44:default
+    make silverbullet44/rev1:default      # original (right half is master)
+    make silverbullet44/requiem:default   # Requiem (left half is master, OLED)
+
+`silverbullet44:default` is an alias of `silverbullet44/rev1:default`.
+For VIA, use the `via` keymap (e.g. `make silverbullet44/requiem:via`).
 
 See the [build environment setup](https://docs.qmk.fm/#/getting_started_build_tools) and the [make instructions](https://docs.qmk.fm/#/getting_started_make_guide) for more information. Brand new to QMK? Start with our [Complete Newbs Guide](https://docs.qmk.fm/#/newbs).
 

@@ -16,10 +16,10 @@
 
 #pragma once
 
-#undef RGB_MATRIX_ENABLE
-#undef RGBLIGHT_EFFECT_BREATHING
-#undef RGBLIGHT_EFFECT_RAINBOW_MOOD
-#undef RGBLIGHT_EFFECT_RAINBOW_SWIRL
-#undef RGBLIGHT_EFFECT_SNAKE
+/* LED test: drive all 74 LEDs as a plain rgblight strip with the RGB test effect */
+#define RGBLIGHT_LED_COUNT 74
+#define RGBLIGHT_HUE_STEP 8
+#define RGBLIGHT_SAT_STEP 8
+#define RGBLIGHT_VAL_STEP 8
+#define RGBLIGHT_LIMIT_VAL 120
 #define RGBLIGHT_EFFECT_RGB_TEST
-// place overrides here

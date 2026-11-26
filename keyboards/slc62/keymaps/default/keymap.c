@@ -57,9 +57,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     },
     [_ADJUST] = {
         { KC_NO,    KC_NO,    AU_TOGG,   _______  },
-        { KC_NO,    KC_NO,    RGB_MOD,  RGB_RMOD },
-        { RGB_MOD,  RGB_HUI,  RGB_SAI,  RGB_VAI  },
-        { RGB_RMOD, RGB_HUD,  RGB_SAD,  RGB_VAD  }
+        { KC_NO,    KC_NO,    UG_NEXT,  UG_PREV },
+        { UG_NEXT,  UG_HUEU,  UG_SATU,  UG_VALU  },
+        { UG_PREV, UG_HUED,  UG_SATD,  UG_VALD  }
     }
 };
 
@@ -74,9 +74,9 @@ bool encoder_update_user(uint8_t index, bool clockwise) {
       }
     } else {
       if (clockwise) {
-        tap_code(KC_WH_U);
+        tap_code(MS_WHLU);
       } else {
-        tap_code(KC_WH_D);
+        tap_code(MS_WHLD);
       }
     }
   } else if (index == 1) {
@@ -91,24 +91,14 @@ bool encoder_update_user(uint8_t index, bool clockwise) {
 }
 
 void set_state_to_led(uint8_t at) {
-    for(uint8_t i = 2; i < 12; i++) {
+    // LEDs 0-1 run the rgblight effect, LEDs 2.. show the state indicator.
+    for (uint8_t i = 2; i < RGBLIGHT_LED_COUNT; i++) {
         if (i == at) {
-            sethsv(
-                rgblight_get_hue(),
-                rgblight_get_sat(),
-                rgblight_get_val(),
-                (rgb_led_t *)&led[i]
-            );
+            rgblight_sethsv_at(rgblight_get_hue(), rgblight_get_sat(), rgblight_get_val(), i);
         } else {
-            sethsv(
-                0,
-                0,
-                0,
-                (rgb_led_t *)&led[i]
-            );
+            rgblight_sethsv_at(0, 0, 0, i);
         }
     }
-    rgblight_set();
 }
 
 void keyboard_pre_init_user(void) {

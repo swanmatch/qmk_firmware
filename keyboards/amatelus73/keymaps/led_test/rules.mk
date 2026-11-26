@@ -1,3 +1,2 @@
-RGBLIGHT_ENABLE = yes        # Enable keyboard RGB underglow
-LED_ANIMATIONS = yes
+RGBLIGHT_ENABLE = yes
 RGB_MATRIX_ENABLE = no

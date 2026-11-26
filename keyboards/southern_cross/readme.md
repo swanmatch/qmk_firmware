@@ -1,12 +1,10 @@
 # southern_cross
 
-![southern_cross](imgur.com image replace me!)
-
-*A short description of the keyboard/project*
+An 8-key macro pad with RGB underglow.
 
 * Keyboard Maintainer: [swan_match](https://github.com/swanmatch)
-* Hardware Supported: *The PCBs, controllers supported*
-* Hardware Availability: *Links to where you can find this hardware*
+* Hardware Supported: Southern Cross PCB, Pro Micro
+* Hardware Availability: [Royal Keyboard Works](https://royal-keyboard-works.square.site/product/SouthernCross/18)
 
 Make example for this keyboard (after setting up your build environment):
 

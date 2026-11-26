@@ -1,0 +1,76 @@
+{
+    "manufacturer": "SwanMatch",
+    "keyboard_name": "tone_scraper",
+    "maintainer": "swanmatch",
+    "audio": {
+        "pins": ["B5"]
+    },
+    "build": {
+        "lto": true
+    },
+    "development_board": "promicro",
+    "encoder": {
+        "rotary": [
+            {"pin_a": "D4", "pin_b": "C6", "resolution": 4},
+            {"pin_a": "D7", "pin_b": "E6", "resolution": 4},
+            {"pin_a": "B4", "pin_b": "B5", "resolution": 4}
+        ]
+    },
+    "features": {
+        "audio": true,
+        "backlight": false,
+        "bootmagic": false,
+        "encoder": true,
+        "extrakey": true,
+        "midi": false,
+        "mousekey": true,
+        "nkro": true,
+        "pointing_device": true,
+        "rgblight": true
+    },
+    "matrix_pins": {
+        "direct": [
+            ["F4", "F5", "F6", null],
+            ["F7", "B1", "B3", "B2"]
+        ]
+    },
+    "qmk": {
+        "locking": {
+            "enabled": true,
+            "resync": true
+        }
+    },
+    "rgblight": {
+        "animations": {
+            "alternating": true,
+            "knight": true,
+            "rainbow_mood": true,
+            "rainbow_swirl": true,
+            "static_gradient": true
+        },
+        "brightness_steps": 8,
+        "led_count": 10,
+        "saturation_steps": 8
+    },
+    "usb": {
+        "device_version": "0.0.1",
+        "pid": "0x27DB",
+        "vid": "0x16C0"
+    },
+    "ws2812": {
+        "pin": "D3"
+    },
+    "layouts": {
+        "LAYOUT": {
+            "layout": [
+                {"label": "k00", "matrix": [0, 0], "x": 0.5, "y": 0},
+                {"label": "k01", "matrix": [0, 1], "x": 1.5, "y": 0},
+                {"label": "k02", "matrix": [0, 2], "x": 2.5, "y": 0},
+                {"label": "k10", "matrix": [1, 0], "x": 0, "y": 1},
+                {"label": "k11", "matrix": [1, 1], "x": 1, "y": 1},
+                {"label": "k12", "matrix": [1, 2], "x": 2, "y": 1},
+                {"label": "k13", "matrix": [1, 3], "x": 3, "y": 1}
+            ]
+        }
+    }
+}

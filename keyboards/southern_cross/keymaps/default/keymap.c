@@ -38,7 +38,7 @@ enum custom_keycodes {
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
-        RGB_RMOD,                LCTL(KC_A), LCTL(KC_S),    RGB_MOD,
+        UG_PREV,                LCTL(KC_A), LCTL(KC_S),    UG_NEXT,
         LT(_RAISE, KC_BSPC),     LCTL(KC_Z), LCTL(KC_Y),    LT(_LOWER, KC_DEL)
     ),
     [_RAISE] = LAYOUT(
@@ -46,12 +46,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______,                 KC_URL,  KC_TWITTER,       MO(_ADJUST)
     ),
     [_LOWER] = LAYOUT(
-        RGB_TOG,                 RGB_SAI, RGB_HUI,          _______,
-        MO(_ADJUST),             RGB_SAD, RGB_HUD,          _______
+        UG_TOGG,                 UG_SATU, UG_HUEU,          _______,
+        MO(_ADJUST),             UG_SATD, UG_HUED,          _______
     ),
     [_ADJUST] = LAYOUT(
-        _______,                 RGB_VAI,  QK_REBOOT,       KC_BALUS,
-        _______,                 RGB_VAD,  QK_REBOOT,    _______
+        _______,                 UG_VALU,  QK_REBOOT,       KC_BALUS,
+        _______,                 UG_VALD,  QK_REBOOT,    _______
     )
 };
 

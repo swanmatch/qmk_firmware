@@ -1,21 +1,7 @@
+/* Copyright 2018-2019 SwanMatch
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
 #include QMK_KEYBOARD_H
-#include "bootloader.h"
-#ifdef PROTOCOL_LUFA
-#include "lufa.h"
-#include "split_util.h"
-#endif
-#ifdef AUDIO_ENABLE
-  #include "audio.h"
-#endif
-
-extern keymap_config_t keymap_config;
-
-#ifdef RGBLIGHT_ENABLE
-//Following line allows macro to read current RGB settings
-extern rgblight_config_t rgblight_config;
-#endif
-
-extern uint8_t is_master;
 
 // Each layer gets a name for readability, which is then used in the keymap matrix below.
 // The underscores don't mean anything - you can have a layer called STUFF or any other name.
@@ -37,32 +23,6 @@ enum custom_keycodes {
   KC_00,
 };
 
-enum macro_keycodes {
-  KC_SAMPLEMACRO,
-};
-
-
-// Fillers to make layering more clear
-#define _______ KC_TRNS
-#define XXXXXXX KC_NO
-//Macros
-#define M_SAMPLE M(KC_SAMPLEMACRO)
-
-
-const macro_t *action_get_macro(keyrecord_t *record, uint8_t id, uint8_t opt) {
-    if (record->event.pressed) {
-        switch(id) {
-            case 0:
-                register_code(KC_LSFT);
-                register_code(KC_SCLN);
-                unregister_code(KC_9);
-                register_code(KC_SCLN);
-            case 1:
-                return MACRO(T(CAPS), T(QUOT), T(CAPS));
-        }
-    }
-    return MACRO_NONE;
-};
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  
@@ -101,7 +61,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    */
   [_LOWER] = LAYOUT( \
     KC_GRV,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,        KC_F8,        KC_F9,        KC_F10,  KC_PSCR, \
-    _______, KC_NLCK, KC_SLCK, KC_PGUP, KC_PAUS, _______, _______, _______,      KC_UP,        _______,      _______, KC_F12,  \
+    _______, KC_NUM, KC_SCRL, KC_PGUP, KC_PAUS, _______, _______, _______,      KC_UP,        _______,      _______, KC_F12,  \
     _______, KC_INS,  KC_HOME, KC_PGDN, KC_END,  KC_LT,   KC_GT,   KC_LEFT,      KC_DOWN,      KC_RGHT,      _______, KC_F11,  \
     _______, KC_UNDO, KC_CUT,  KC_COPY, KC_PSTE, KC_LPRN, KC_RPRN, LCA(KC_LEFT), LCA(KC_DOWN), LCA(KC_RGHT), _______, _______, \
     KC_LCTL, _______, _______, _______, _______, ADJUST,  _______, _______,      _______,      _______,      KC_LPRN, KC_RPRN \
@@ -121,7 +81,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    * `-----------------------------------------------------------------------------------'
    */
   [_RAISE] = LAYOUT( \
-    KC_TILD, _______, _______,  _______,  _______, _______, _______, KC_NLCK, KC_PSLS, KC_PAST, KC_PMNS, _______, \
+    KC_TILD, _______, _______,  _______,  _______, _______, _______, KC_NUM, KC_PSLS, KC_PAST, KC_PMNS, _______, \
     _______, KC_1,    KC_2,     KC_3,     KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_PPLS, _______, \
     _______, KC_AT,   KC_HASH,  KC_DLR,   KC_PERC, KC_LCBR, KC_RCBR, KC_4,    KC_5,    KC_6,    KC_PCMM, _______, \
     _______, KC_CIRC, KC_AMPR,  KC_ASTR,  KC_EXLM, KC_LBRC, KC_RBRC, KC_1,    KC_2,    KC_3,    KC_PEQL, _______, \
@@ -130,7 +90,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   /* Adjust
    * ,-----------------------------------------.-----------------------------------------.
-   * |RESET |      |      |      |      |      |      |      |      |      |      |DEBUG |
+   * |QK_BOOT |      |      |      |      |      |      |      |      |      |      |DB_TOGG |
    * |------+------+------+------+------+------|------+------+------+------+------+------|
    * |      |      |      |HueUp |      |      |      |SpdDw |BriUp |SpdUp |      |      |
    * |------+------+------+------+------+------|------+------+------+------+------+------|
@@ -142,9 +102,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    * `-----------------------------------------------------------------------------------'
    */
   [_ADJUST] =  LAYOUT( \
-    RESET,   _______, _______, _______, _______, _______, _______, _______,  _______, _______, _______, DEBUG,   \
-    RGBRST,  _______, _______, RGB_HUI, _______, _______, _______, RGB_SPD,  RGB_VAI, RGB_SPI, _______, _______, \
-    _______, _______, RGB_SAD, RGB_HUD, RGB_SAI, _______, _______, RGB_RMOD, RGB_VAD, RGB_MOD, _______, _______, \
+    QK_BOOT,   _______, _______, _______, _______, _______, _______, _______,  _______, _______, _______, DB_TOGG,   \
+    RGBRST,  _______, _______, UG_HUEU, _______, _______, _______, UG_SPDD,  UG_VALU, UG_SPDU, _______, _______, \
+    _______, _______, UG_SATD, UG_HUED, UG_SATU, _______, _______, UG_PREV, UG_VALD, UG_NEXT, _______, _______, \
     _______, _______, _______, _______, _______, _______, _______, _______,  _______, _______, _______, _______, \
     _______, _______, _______, _______, _______,  RGBRST, _______, _______,  _______, _______, _______, _______  \
   )
@@ -194,14 +154,14 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
       #endif
       break;
     case KC_SCLN:
-      if (keyboard_report->mods & MOD_BIT(KC_LSFT)) {
+      if (get_mods() & MOD_BIT(KC_LSFT)) {
         if (record->event.pressed) {
           unregister_code(KC_LSFT);
           register_code(KC_SCLN);
           unregister_code(KC_SCLN);
           register_code(KC_LSFT);
         }
-      } else if (keyboard_report->mods & MOD_BIT(KC_RSFT)) {
+      } else if (get_mods() & MOD_BIT(KC_RSFT)) {
         if (record->event.pressed) {
           unregister_code(KC_RSFT);
           register_code(KC_SCLN);
@@ -219,14 +179,14 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
       return false;
       break;
     case KC_QUOT:
-      if (keyboard_report->mods & MOD_BIT(KC_LSFT)) {
+      if (get_mods() & MOD_BIT(KC_LSFT)) {
         if (record->event.pressed) {
           unregister_code(KC_LSFT);
           register_code(KC_QUOT);
           unregister_code(KC_QUOT);
           register_code(KC_LSFT);
         }
-      } else if (keyboard_report->mods & MOD_BIT(KC_RSFT)) {
+      } else if (get_mods() & MOD_BIT(KC_RSFT)) {
         if (record->event.pressed) {
           unregister_code(KC_RSFT);
           register_code(KC_QUOT);
@@ -253,11 +213,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   return true;
 }
 
-void matrix_init_user(void) {
-    #ifdef AUDIO_ENABLE
-        startup_user();
-    #endif
+void keyboard_post_init_user(void) {
     #ifdef RGBLIGHT_ENABLE
-      RGB_current_mode = rgblight_config.mode;
+      RGB_current_mode = rgblight_get_mode();
     #endif
 }

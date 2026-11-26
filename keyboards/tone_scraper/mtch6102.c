@@ -58,7 +58,7 @@ typedef union {
 uint16_t check_mtch6102() {
     uint8_t dat[2] = {0};
 
-    if (i2c_readReg(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), 0, dat, sizeof(dat), I2C_TIMEOUT)) {
+    if (i2c_read_register(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), 0, dat, sizeof(dat), I2C_TIMEOUT)) {
         return 0;
     }
 
@@ -68,16 +68,16 @@ uint16_t check_mtch6102() {
 int init_mtch6102(void) {
     uint8_t dat = 0b0011;
     uint8_t res = 0;
-    res |= i2c_writeReg(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_MODE, &dat, 1, I2C_TIMEOUT);
+    res |= i2c_write_register(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_MODE, &dat, 1, I2C_TIMEOUT);
 
     uint8_t default_config[] = {
         0x09, 0x06, 0x06, 0x37, 0x28, 0x85, 0x02, 0x4C, 0x06, 0x10, 0x04, 0x01, 0x01, 0x0A, 0x00, 0x14, 0x14, 0x02, 0x01, 0x01, 0x05, 0x00, 0x00, 0x40, 0x40, 0x19, 0x19, 0x40, 0x32, 0x00, 0x0C, 0x20, 0x04, 0x2D, 0x2D, 0x25,
 
     };
-    res |= i2c_writeReg(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_CFG_START, default_config, sizeof(default_config), I2C_TIMEOUT);
+    res |= i2c_write_register(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_CFG_START, default_config, sizeof(default_config), I2C_TIMEOUT);
 
     dat = 0x20;
-    res |= i2c_writeReg(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_CMD, &dat, 1, I2C_TIMEOUT);
+    res |= i2c_write_register(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_CMD, &dat, 1, I2C_TIMEOUT);
 
     return res;
 }
@@ -85,7 +85,7 @@ int init_mtch6102(void) {
 bool read_mtch6102(mtch6102_data_t* const data) {
     mtch6102_reg_t reg;
 
-    if (i2c_readReg(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_STAT, reg.dat, sizeof(mtch6102_reg_t), I2C_TIMEOUT)) {
+    if (i2c_read_register(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_STAT, reg.dat, sizeof(mtch6102_reg_t), I2C_TIMEOUT)) {
         print("regread error\n");
         return false;
     }
@@ -135,14 +135,14 @@ bool process_mtch6102(mtch6102_data_t const* const data, report_mouse_t* const r
 
 int sleep_mtch6102(void) {
     uint8_t dat = 0b0000;
-    return i2c_writeReg(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_MODE, &dat, 1, I2C_TIMEOUT);
+    return i2c_write_register(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_MODE, &dat, 1, I2C_TIMEOUT);
 }
 
 void test_mtch6102(void) {
     uint8_t dat = 0x08;
 
     // start manufacturing test
-    uint8_t res = i2c_writeReg(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_CMD, &dat, 1, I2C_TIMEOUT);
+    uint8_t res = i2c_write_register(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_CMD, &dat, 1, I2C_TIMEOUT);
 
     if (res != 0) {
         xprintf("test command failed\n");
@@ -151,7 +151,7 @@ void test_mtch6102(void) {
 
     uint32_t retry = 100;
     do {
-        i2c_readReg(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_CMD, &dat, 1, I2C_TIMEOUT);
+        i2c_read_register(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), MTCH6102_REG_CMD, &dat, 1, I2C_TIMEOUT);
 
         if ((dat & 0x08) == 0) {
             // manufacturing test end
@@ -165,7 +165,7 @@ void test_mtch6102(void) {
     }
 
     uint8_t mfg_test_res[6] = {0};
-    i2c_readReg(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), 0xD0, mfg_test_res, sizeof(mfg_test_res), I2C_TIMEOUT);
+    i2c_read_register(I2C_7BIT_ADDR(MTCH6102_READ_ADDR), 0xD0, mfg_test_res, sizeof(mfg_test_res), I2C_TIMEOUT);
 
     xprintf("res:0x%02X 0x%02X 0x%02X 0x%02X 0x%02X 0x%02X\n", mfg_test_res[0], mfg_test_res[1], mfg_test_res[2], mfg_test_res[3], mfg_test_res[4], mfg_test_res[5]);
 }

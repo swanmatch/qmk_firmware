@@ -34,8 +34,8 @@ enum custom_keycodes {
   KC_00,
   ALTAB
 };
-#define _______ KC_TRNS
-#define XXXXXXX KC_NO
+
+
 #define CALC  LT(_CALC,   KC_ESC)
 #define CUSL  LT(_CURSOL, KC_TAB)
 #define ALTBS LT(KC_LALT,  KC_BSPC)
@@ -67,8 +67,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  [_ADJUST] = LAYOUT( \
     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                                                       XXXXXXX,  XXXXXXX, XXXXXXX, XXXXXXX, \
     XXXXXXX, XXXXXXX, CK_RST,  XXXXXXX, XXXXXXX, _______,                                     XXXXXXX, XXXXXXX,  XXXXXXX, XXXXXXX, XXXXXXX, \
-    XXXXXXX, MU_TOG,  CK_UP,   AU_TOG,  XXXXXXX, _______, _______,                   _______, RGB_SPI, RGB_MOD,  RGB_VAI, RGB_SAI, RGB_HUI, \
-    XXXXXXX, MU_MOD,  CK_DOWN, XXXXXXX, XXXXXXX, _______, _______, _______, _______, _______, RGB_SPD, RGB_RMOD, RGB_VAD, RGB_SAD, RGB_HUD  \
+    XXXXXXX, MU_TOGG,  CK_UP,   AU_TOGG,  XXXXXXX, _______, _______,                   _______, UG_SPDU, UG_NEXT,  UG_VALU, UG_SATU, UG_HUEU, \
+    XXXXXXX, MU_NEXT,  CK_DOWN, XXXXXXX, XXXXXXX, _______, _______, _______, _______, _______, UG_SPDD, UG_PREV, UG_VALD, UG_SATD, UG_HUED  \
   )
 };
 
@@ -101,7 +101,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
       #endif
       break;
     case KC_SCLN:
-      if (keyboard_report->mods & MOD_BIT(KC_LSFT)) {
+      if (get_mods() & MOD_BIT(KC_LSFT)) {
         if (record->event.pressed) {
           unregister_code(KC_LSFT);
           register_code(keycode);
@@ -131,22 +131,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
       }
       return false;
       break;
-    case S(ALTAB):
     case ALTAB:
       if (record->event.pressed) {
         if (!alt_pressed) {
           alt_pressed = true;
           register_code(KC_LALT);
         }
-        if (keycode == S(ALTAB)) {
-          register_code(KC_LSFT);
-        }
         register_code(KC_TAB);
       } else {
         unregister_code(KC_TAB);
-        if (keycode == S(ALTAB)) {
-          unregister_code(KC_LSFT);
-        }
       }
       return false;
       break;
@@ -167,12 +160,4 @@ void matrix_init_user(void) {
   #ifdef RGBLIGHT_ENABLE
     RGB_current_mode = rgblight_config.mode;
   #endif
-}
-
-void matrix_scan_user(void) {
-
-}
-
-void led_set_user(uint8_t usb_led) {
-
 }

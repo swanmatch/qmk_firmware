@@ -1,12 +1,10 @@
 # meishi666
 
-![meishi666](imgur.com image replace me!)
+A business-card sized 7-key macropad (Pro Micro, 128x32 OLED, WS2812 underglow, speaker).
 
-A short description of the keyboard/project
-
-Keyboard Maintainer: swan_match(https://github.com/swanmatch/meishi666)
-Hardware Supported: The PCBs, controllers supported
-Hardware Availability: links to where you can find this hardware
+* Keyboard Maintainer: [swanmatch](https://github.com/swanmatch)
+* Hardware Supported: meishi666 PCB with Pro Micro (ATmega32U4)
+* Hardware Availability: https://github.com/swanmatch/meishi666
 
 Make example for this keyboard (after setting up your build environment):
 

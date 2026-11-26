@@ -1,3 +1,6 @@
+/* Copyright 2018-2019 SwanMatch
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
 #include QMK_KEYBOARD_H
 
 // Each layer gets a name for readability, which is then used in the keymap matrix below.
@@ -20,9 +23,6 @@ enum custom_keycodes {
   KC_00,
   RGB_RIPPLE
 };
-
-
-
 
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -81,9 +81,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    */
   [_RAISE] = LAYOUT( \
     KC_TILD, _______, _______,  _______,  _______, _______, _______, KC_NUM, KC_PSLS, KC_PAST, KC_PMNS, _______, \
-    RGB_MOD, KC_1,    KC_2,     KC_3,     KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_PPLS, _______, \
+    UG_NEXT, KC_1,    KC_2,     KC_3,     KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_PPLS, _______, \
     RGBRST, KC_AT,   KC_HASH,  KC_DLR,   KC_PERC, KC_LCBR, KC_RCBR, KC_4,    KC_5,    KC_6,    KC_PCMM, _______, \
-    RGB_RMOD, KC_CIRC, KC_AMPR,  KC_ASTR,  KC_EXLM, KC_LBRC, KC_RBRC, KC_1,    KC_2,    KC_3,    KC_PEQL, _______, \
+    UG_PREV, KC_CIRC, KC_AMPR,  KC_ASTR,  KC_EXLM, KC_LBRC, KC_RBRC, KC_1,    KC_2,    KC_3,    KC_PEQL, _______, \
                       _______,  _______,  _______, _______, _______, KC_0,    KC_00,   KC_PDOT                    \
   ),
 
@@ -102,9 +102,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    */
   [_ADJUST] =  LAYOUT( \
     QK_BOOT,   _______, _______, _______, _______, _______, _______, _______,  _______, _______, _______, DB_TOGG,   \
-    RGBRST,  _______, _______, RGB_HUI, _______, _______, _______, RGB_SPD,  RGB_VAI, RGB_SPI, _______, _______, \
-    _______, _______, RGB_SAD, RGB_HUD, RGB_SAI, _______, _______, RGB_RMOD, RGB_VAD, RGB_MOD, _______, _______, \
-    RGB_MOD, _______, _______, _______, _______, _______, _______, _______,  _______, _______, _______, _______, \
+    RGBRST,  _______, _______, UG_HUEU, _______, _______, _______, UG_SPDD,  UG_VALU, UG_SPDU, _______, _______, \
+    _______, _______, UG_SATD, UG_HUED, UG_SATU, _______, _______, UG_PREV, UG_VALD, UG_NEXT, _______, _______, \
+    UG_NEXT, _______, _______, _______, _______, _______, _______, _______,  _______, _______, _______, _______, \
                       _______, _______, _______,  RGBRST, _______, _______,  _______, _______                    \
   )
 };
@@ -228,7 +228,7 @@ void keyboard_post_init_user(void) {
 #ifdef OLED_ENABLE
 
 oled_rotation_t oled_init_user(oled_rotation_t rotation) {
-    // The slave side is mounted upside down
+    // The old ssd1306.c flipped the display 180 degrees on the half without USB
     return is_keyboard_master() ? OLED_ROTATION_0 : OLED_ROTATION_180;
 }
 

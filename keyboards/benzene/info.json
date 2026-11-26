@@ -1,0 +1,34 @@
+{
+    "manufacturer": "SwanMatch",
+    "maintainer": "swanmatch",
+    "url": "https://github.com/swanmatch/MxLEDBitPCB",
+    "usb": {
+        "vid": "0x16C0",
+        "pid": "0x27DB",
+        "device_version": "0.0.1",
+        "max_power": 400
+    },
+    "processor": "atmega32u4",
+    "bootloader": "qmk-dfu",
+    "build": {
+        "lto": true
+    },
+    "diode_direction": "COL2ROW",
+    "split": {
+        "enabled": true,
+        "serial": {
+            "pin": "D2"
+        }
+    },
+    "ws2812": {
+        "pin": "D3"
+    },
+    "features": {
+        "bootmagic": true,
+        "extrakey": true,
+        "mousekey": false,
+        "nkro": false,
+        "oled": true,
+        "rgblight": true
+    }
+}
