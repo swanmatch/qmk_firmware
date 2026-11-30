@@ -5,7 +5,7 @@
 
 enum layer {
     _QWERTY,
-    _CURSOL,
+    _CURSOR,
     _CALC,
     _ADJUST,
 };
@@ -87,8 +87,8 @@ static void render_status(void) {
         case _QWERTY:
             oled_write("QWERTY", false);
             break;
-        case _CURSOL:
-            oled_write("Cursol", false);
+        case _CURSOR:
+            oled_write("Cursor", false);
             break;
         case _CALC:
             oled_write("Number", false);

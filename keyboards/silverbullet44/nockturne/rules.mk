@@ -1,0 +1,4 @@
+POINTING_DEVICE_DRIVER = custom
+I2C_DRIVER_REQUIRED = yes
+
+SRC += mtch6102.c

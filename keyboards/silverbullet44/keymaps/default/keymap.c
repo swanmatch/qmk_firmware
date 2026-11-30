@@ -17,7 +17,7 @@
 
 enum layer {
     _QWERTY,
-    _CURSOL,
+    _CURSOR,
     _CALC,
     _ADJUST,
 };
@@ -29,11 +29,12 @@ enum custom_keycodes {
   SALTAB
 };
 #define CALC     LT(_CALC,   KC_ESC)
-#define CUSL     LT(_CURSOL, KC_TAB)
+#define CRSR     LT(_CURSOR, KC_TAB)
 #define ALT_F5   LALT_T(KC_F5)
 #define SFT_SPC  LSFT_T(KC_SPC)
 #define CTRL_ENT LCTL_T(KC_ENT)
 #define GUI_F12  GUI_T(KC_F12)
+#define ALT_BSPC LALT_T(KC_BSPC)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
@@ -45,18 +46,18 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * |------+------+------+------+------+------|                                  |------+------+------+------+------+------|
  * | Ctrl |   Z  |   X  |   C  |   V  |   B  |-------.-------.  ,---------------|   N  |   M  |   ,  |   .  |   /  |  -   |
  * `-----------------------------------------/       /       /   \       \      \----------------------------------------'
- *                          | Alt  | Bksp | / Shift / Calc  /     \ Cursol\ Ctrl | Del  |  App  |
- *                          |  F5  |      |/ Space /  Esc  /       \  Tab  \ Enter\     |  F12  |
+ *                          | Alt  | Alt  | / Shift / Calc  /     \ Cursor\ Ctrl | Del  |  App  |
+ *                          |  F5  | Bksp |/ Space /  Esc  /       \  Tab  \ Enter\     |  F12  |
  *                          `-----------------------------'         '---------------------------'
  */
   [_QWERTY] = LAYOUT(
     KC_TAB,   KC_Q, KC_W, KC_E, KC_R, KC_T,                KC_Y, KC_U, KC_I,    KC_O,   KC_P,    KC_EQL,
     KC_LSFT,  KC_A, KC_S, KC_D, KC_F, KC_G,                KC_H, KC_J, KC_K,    KC_L,   KC_SCLN, KC_QUOT,
     KC_LCTL,  KC_Z, KC_X, KC_C, KC_V, KC_B,                KC_N, KC_M, KC_COMM, KC_DOT, KC_SLSH, KC_MINS,
-                  ALT_F5, KC_BSPC, SFT_SPC, CALC,    CUSL, CTRL_ENT, KC_DEL, GUI_F12
+                 ALT_F5, ALT_BSPC, SFT_SPC, CALC,    CRSR, CTRL_ENT, KC_DEL, GUI_F12
   ),
 
-/* Cursol
+/* Cursor
  * ,-----------------------------------------.                                  ,-----------------------------------------.
  * |      |  F1  |  F2  | PgUp |  F4  |  F5  |                                  |  F6  |  F7  |  Up  |  F9  | F10  |Reset |
  * |------+------+------+------+------+------|                                  |------+------+------+------+------+------|
@@ -68,14 +69,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  *                          |      |      |/       /       /       \       \      \ |      |      |
  *                          `-----------------------------'         '-----------------------------'
  */
-  [_CURSOL] = LAYOUT(
+  [_CURSOR] = LAYOUT(
     _______, KC_F1,   KC_F2,      KC_PGUP, KC_F4,      KC_F5,                              KC_F6,   KC_F7,        KC_UP,   KC_F9,        KC_F10,  QK_RBT,
     _______, KC_TILD, KC_HOME,    KC_PGDN, KC_END,     KC_LPRN,                            KC_RPRN, KC_LEFT,      KC_DOWN, KC_RGHT,      KC_PIPE, KC_F11,
     _______, KC_GRV,  C(KC_LEFT), KC_F3,   C(KC_RGHT), S(ALTAB),                           ALTAB,   LCA(KC_LEFT), KC_F8,   LCA(KC_RGHT), KC_BSLS, RGBRST,
                                   _______,    _______, C(KC_SPC), MO(_ADJUST),    _______, _______, _______, _______
   ),
 
-/* Calculater
+/* Calculator
  * ,-----------------------------------------.                                  ,-----------------------------------------.
  * |      |  1   |  2   |  3   |  4   |  5   |                                  |  6   |  7   |  8   |  9   |  0   |      |
  * |------+------+------+------+------+------|                                  |------+------+------+------+------+------|
@@ -202,3 +203,34 @@ void matrix_init_user(void) {
     RGB_current_mode = rgblight_config.mode;
 #endif
 }
+
+#ifdef ENCODER_ENABLE
+bool encoder_update_user(uint8_t index, bool clockwise) {
+    if (index == 0) {
+        tap_code(clockwise ? KC_VOLD : KC_VOLU);
+    } else if (index == 1) {
+        tap_code(clockwise ? MS_WHLU : MS_WHLD);
+    }
+    return false;
+}
+#endif
+
+#ifdef POINTING_DEVICE_ENABLE
+// Turn touch pad movement into scrolling while the cursor layer is active
+report_mouse_t pointing_device_task_user(report_mouse_t mouse_report) {
+    if (layer_state_is(_CURSOR)) {
+        if (mouse_report.x != 0) {
+            mouse_report.h = mouse_report.x > 0 ? 1 : -1;
+            mouse_report.x = 0;
+        }
+        if (mouse_report.y != 0) {
+            mouse_report.v = mouse_report.y > 0 ? 1 : -1;
+            mouse_report.y = 0;
+        }
+        if (mouse_report.buttons == 1) {
+            mouse_report.buttons = 3;
+        }
+    }
+    return mouse_report;
+}
+#endif

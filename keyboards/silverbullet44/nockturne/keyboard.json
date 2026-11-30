@@ -1,0 +1,22 @@
+{
+    "keyboard_name": "SilverBullet44 Nockturne",
+    "features": {
+        "encoder": true,
+        "extrakey": true,
+        "mousekey": true,
+        "pointing_device": true
+    },
+    "matrix_pins": {
+        "cols": ["D4", "F6", "C6", "F7", "D7", "B1"],
+        "rows": ["B4", "B2", "B5", "B6"]
+    },
+    "encoder": {
+        "rotary": [
+            {"pin_a": "E6", "pin_b": "B3", "resolution": 4}
+        ]
+    },
+    "rgblight": {
+        "led_count": 44,
+        "split_count": [22, 22]
+    }
+}
