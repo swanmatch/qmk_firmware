@@ -21,7 +21,7 @@ See the [build environment setup](https://docs.qmk.fm/#/getting_started_build_to
 Enter the bootloader in 3 ways:
 
 * **Bootmagic reset**: Hold down the top-left key (top-right key on the right half) and plug in the keyboard
-* **Physical reset**: Double-tap the RUN (reset) pad, or short the BOOTSEL pad while plugging in
+* **Physical reset**: Short the BOOTSEL pad while plugging in
 * **Keycode in layout**: Press `QK_BOOT` (Adjust layer, top-left key)
 
 ## Split
