@@ -4,6 +4,7 @@
         "encoder": true,
         "extrakey": true,
         "mousekey": true,
+        "os_detection": true,
         "pointing_device": true
     },
     "matrix_pins": {

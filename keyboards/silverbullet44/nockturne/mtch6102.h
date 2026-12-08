@@ -1,19 +1,11 @@
 /* Copyright 2020 sekigon-gonnoc
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 2 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ * Copyright 2026 SwanMatch
+ * SPDX-License-Identifier: GPL-2.0-or-later
  */
 #pragma once
+
+#include <stdbool.h>
+#include <stdint.h>
 
 typedef struct {
     uint8_t  status;
@@ -32,18 +24,17 @@ typedef enum {
 #define MTCH6102_REG_CMD 0x04
 #define MTCH6102_REG_MODE 0x05
 #define MTCH6102_REG_CFG_START 0x20
-#define MTCH6102_REG_CFG_END 0x43
 #define MTCH6102_REG_HOLD_TIME 0x3C
-#define MTCH6102_CFG_LEN (MTCH6102_REG_CFG_END - MTCH6102_REG_CFG_START + 1)
 
 typedef enum { GES_TAP = 0x10, GES_HOLD = 0x11, GES_DOUBLE_TAP = 0x20 } MTCH6102_GESTURE_CODE;
 
-// void pointing_device_set_button(uint8_t btn);
-// void pointing_device_clear_button(uint8_t btn);
+/*
+ * The split transport only carries a report_mouse_t, so the touch state of
+ * each pad travels in the otherwise unused 8th button bit. It is stripped
+ * again in pointing_device_task_combined_kb() before anything reaches the host.
+ */
+#define MTCH6102_TOUCH_FLAG (1 << 7)
 
-uint16_t check_mtch6102(void);
-int      init_mtch6102(void);
-bool     read_mtch6102(mtch6102_data_t* const data);
-report_mouse_t process_mtch6102(mtch6102_data_t data, report_mouse_t rep_mouse);
-int      sleep_mtch6102(void);
-void     test_mtch6102(void);
+bool mtch6102_read(mtch6102_data_t *const data);
+/* Touch state of the pad on this half, updated whenever the pad is polled. */
+bool mtch6102_is_touched(void);

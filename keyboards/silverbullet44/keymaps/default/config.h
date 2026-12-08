@@ -17,3 +17,7 @@
 #pragma once
 
 // place overrides here
+
+/* The host swaps Cmd and Ctrl (Karabiner), so Ctrl arrives as Cmd there. */
+#define NOCKTURNE_ZOOM_IN_MAC LCTL(KC_EQL)
+#define NOCKTURNE_ZOOM_OUT_MAC LCTL(KC_MINS)
