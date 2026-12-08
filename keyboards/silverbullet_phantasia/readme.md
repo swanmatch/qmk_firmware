@@ -26,7 +26,7 @@ Enter the bootloader in 3 ways:
 
 ## Split
 
-The half with USB connected to the host is the master (VBUS_DET on GP19). Handedness is read from GP25 (right: pulled up, left: pulled down), so both halves run the same firmware.
+The half with USB connected to the host is the master (VBUS_DET on GP10). Handedness is read from GP11 (right: pulled up, left: pulled down), so both halves run the same firmware.
 
 ## Touch pads
 
